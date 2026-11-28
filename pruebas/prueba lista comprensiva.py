@@ -15,4 +15,5 @@ peso_por_tipo = {"papel_carton": 1,
 
 costo_tramiento = [peso_por_tipo[i] * COSTOS_TRATAMIENTO[i] for i in peso_por_tipo]
 
+
 print(costo_tramiento)

@@ -102,15 +102,18 @@ def evaluar_jornada(puntos_seleccionados, PUNTOS):
 
     #porcentaje aprovechamiento 
     cant_residuos_aprovechables = sum(peso_por_tipo[i] for i in peso_por_tipo if i != "no_aprovechables")
-    porcentaje_aprovechamiento = (cant_residuos_aprovechables/160) * 100
-    restriccion_incumplidas = {}
+   
+    porcentaje_aprovechamiento = (cant_residuos_aprovechables/peso_total) * 100
+
+
     #validacion restricciones
+    restriccion_incumplidas = {}
     viabilidad = True #Por defecto es viable, y luego podria cambiar
     restriccion_incumplidas = {}
-    if peso_total > 160:
+    if peso_total > CAPACIDAD_MAXIMA:
         viabilidad = False
         restriccion_incumplidas["peso_total"] = peso_total
-    if costo_jornada > 305000: 
+    if costo_jornada > PRESUPUESTO_MAXIMO: 
         viabilidad = False
         restriccion_incumplidas["costo_total"] = costo_jornada
 
@@ -159,10 +162,11 @@ def evaluar_jornada(puntos_seleccionados, PUNTOS):
 def registrar_jornada(jornada, historial):
 
     #Contar cuantos elementos historial y asignarle el el proximo numero en el id de la jornada
-    id = len(historial) + 1
-    jornada["id"] = id
+    nuevo_id = len(historial) + 1
+    jornada["id"] = nuevo_id
 
-    historial[id] = jornada
+    # Se hace con append porque historial es una lista
+    historial.append(jornada)
 
     return jornada
 
