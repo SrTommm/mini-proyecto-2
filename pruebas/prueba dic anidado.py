@@ -17,23 +17,32 @@ PUNTOS = {
         "organicos": 12, "no_aprovechables": 7
     }
 }
-puntos_seleccionados = PUNTOS
+
+x = {"Cafetería":1,
+     "Talleres de mantenimiento": 1,
+     "Zonas deportivas" : 1}
+puntos_seleccionados = x
+
+
 lista = []
-def evaluar_jornada(puntos_seleccionados):
+
+
     
-    for i in range(len(puntos_seleccionados)):
-        c = PUNTOS[puntos_seleccionados[i]]["papel_carton"]
-        lista.append(c)
-        print("El peso del carton es", c, "kg")
+for i in puntos_seleccionados:
+    for j in PUNTOS:
+        if j == i:
+            c = PUNTOS[j]["papel_carton"]
+            lista.append(c)
+            print("El peso del carton es", c, "kg")
 
-x = ["Cafetería","Talleres de mantenimiento","Zonas deportivas"]
+lista = sum([ PUNTOS[j]["papel_carton"] for j in PUNTOS for i in puntos_seleccionados if i == j])
+lista = sum([ PUNTOS[j]["plastico"] for j in PUNTOS for i in puntos_seleccionados if i == j])
+lista = sum([ PUNTOS[j]["vidrio"] for j in PUNTOS for i in puntos_seleccionados if i == j])
+lista = sum([ PUNTOS[j]["organico"] for j in PUNTOS for i in puntos_seleccionados if i == j])
+lista = sum([ PUNTOS[j]["no_aprovechables"] for j in PUNTOS for i in puntos_seleccionados if i == j])
+print(lista)
 
-evaluar_jornada(puntos_seleccionados=x)
-
-cant_carton = sum([ PUNTOS[x[i]]["papel_carton"] for i in range(len(x))])
-
-print(cant_carton)
-
+#cant_carton = sum([ PUNTOS[x[i]]["papel_carton"] for i in range(len(x))])
 """
 cant_carton = sum([ PUNTOS[puntos_seleccionados[i]]["papel_carton"] for i in range(len(puntos_seleccionados))])
 cant_plasticos = sum([ PUNTOS[puntos_seleccionados[i]]["plastico"] for i in range(len(puntos_seleccionados))])

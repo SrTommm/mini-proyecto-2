@@ -60,24 +60,35 @@ PUNTOS = {
 }
 
 # ============================================================
-# PENDIENTE 1: EVALUAR UNA JORNADA
+# Hecho 1: EVALUAR UNA JORNADA 
 # ============================================================
 
-def evaluar_jornada(puntos_seleccionados, puntos):
+def evaluar_jornada(puntos_seleccionados, PUNTOS):
 
+    CAPACIDAD_MAXIMA = 160
+    PRESUPUESTO_MAXIMO = 305000
+    COSTO_TRANSPORTE_POR_PUNTO = 45000
+
+    COSTOS_TRATAMIENTO = {
+    "papel_carton": 500,
+    "plastico": 800,
+    "vidrio": 350,
+    "organicos": 600,
+    "no_aprovechables": 3500
+}
     #Cantidad de residuo por tipo
     # cant_elemento = sum([ PUNTOS[puntos_seleccionados[i]]["elemento"] for i in range(len(puntos_seleccionados))])
     #
-   
-    peso_por_tipo = {"papel_carton": sum([ PUNTOS[puntos_seleccionados[i]]["papel_carton"] for i in range(len(puntos_seleccionados))]),
-                      "plastico" :sum([ PUNTOS[puntos_seleccionados[i]]["plastico"] for i in range(len(puntos_seleccionados))]),
-                      "vidrio": sum([ PUNTOS[puntos_seleccionados[i]]["vidrio"] for i in range(len(puntos_seleccionados))]),
-                      "organicos":sum([ PUNTOS[puntos_seleccionados[i]]["organicos"] for i in range(len(puntos_seleccionados))]),
-                        "no_aprovechables" :sum([ PUNTOS[puntos_seleccionados[i]]["no_aprovechables"] for i in range(len(puntos_seleccionados))])}
+    
+    peso_por_tipo = {"papel_carton": sum([ PUNTOS[j]["papel_carton"] for j in PUNTOS for i in puntos_seleccionados if i == j]),
+                      "plastico" :sum([ PUNTOS[j]["plastico"] for j in PUNTOS for i in puntos_seleccionados if i == j]),
+                      "vidrio": sum([ PUNTOS[j]["vidrio"] for j in PUNTOS for i in puntos_seleccionados if i == j]),
+                      "organicos":sum([ PUNTOS[j]["organicos"] for j in PUNTOS for i in puntos_seleccionados if i == j]),
+                        "no_aprovechables" :sum([ PUNTOS[j]["no_aprovechables"] for j in PUNTOS for i in puntos_seleccionados if i == j])}
     
     #Peso total -> sumamos cada peso registrado en el diccionario que guarda los pesos
 
-    peso_total = sum([peso_por_tipo[i] for i in range(len(peso_por_tipo))])
+    peso_total = sum([peso_por_tipo[i] for i in peso_por_tipo])
 
     #costos -> 
     costo_transporte = len(puntos_seleccionados) * COSTO_TRANSPORTE_POR_PUNTO #la cantidad de puntos que visitamos lo multiplicamos por el costo de viaje por punto
@@ -92,7 +103,7 @@ def evaluar_jornada(puntos_seleccionados, puntos):
     #porcentaje aprovechamiento 
     cant_residuos_aprovechables = sum(peso_por_tipo[i] for i in peso_por_tipo if i != "no_aprovechables")
     porcentaje_aprovechamiento = (cant_residuos_aprovechables/160) * 100
-
+    restriccion_incumplidas = {}
     #validacion restricciones
     viabilidad = True #Por defecto es viable, y luego podria cambiar
     restriccion_incumplidas = None
@@ -106,11 +117,12 @@ def evaluar_jornada(puntos_seleccionados, puntos):
 
      #Puntos -> Agrega a una lista los puntos seleccionados
 
-     
+
     puntos = [i for i in puntos_seleccionados]
         # Revisa por separado cada codicion para agregar la que no se cumple a un diccionario
     jornada = {
             "id" : None,
+            "puntos" : puntos, 
             "cantidades_por_tipo": peso_por_tipo, 
             "peso_total": peso_total,
             "costo_tratamiento":costo_tramiento ,
@@ -150,6 +162,7 @@ def registrar_jornada(jornada, historial):
     id = len(historial) + 1
     jornada["id"] = id
 
+    historial[id] = jornada
 
     return jornada
 
@@ -176,18 +189,10 @@ def comparar_jornadas(jornadas_seleccionadas):
     """
     raise NotImplementedError("Pendiente implementar comparar_jornadas().")
 
-def obtener_puntos():
+def obtener_puntos(): #NO SE CAMBIA
     """Retorna los puntos de generación disponibles."""
     return PUNTOS
 
-def registrar_jornada(jornada, historial):
-    """
-    Asigna un identificador único, agrega la jornada al historial y la retorna.
-    Deben registrarse tanto las jornadas viables como las no viables.
-    """
-    raise NotImplementedError(
-        "Pendiente: implementar el registro de jornadas en el historial."
-    )
 
 
 def obtener_historial(historial):
