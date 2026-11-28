@@ -63,6 +63,7 @@ PUNTOS = {
 # Hecho 1: EVALUAR UNA JORNADA 
 # ============================================================
 
+
 def evaluar_jornada(puntos_seleccionados, PUNTOS):
 
     CAPACIDAD_MAXIMA = 160
@@ -156,7 +157,7 @@ def evaluar_jornada(puntos_seleccionados, PUNTOS):
 
 
 # ============================================================
-# PENDIENTE 2: REGISTRAR UNA JORNADA
+# Hecho 2: REGISTRAR UNA JORNADA
 # ============================================================
 
 def registrar_jornada(jornada, historial):
@@ -184,6 +185,44 @@ def registrar_jornada(jornada, historial):
 # ============================================================
 
 def comparar_jornadas(jornadas_seleccionadas):
+    #jornadas seleccionadas es una lista con orden :
+
+    #indicadores que vamos utilizar
+    indicadores = [
+        "Puntos",
+        "Peso total (kg)",
+        "Costo tratamiento ($)",
+        "Costo transporte ($)",
+        "Costo total ($)",
+        "Capacidad utilizada (%)",
+        "Aprovechamiento (%)",
+        "Viabilidad",]
+
+    #valores de cada jornada
+    valores ={}
+
+    #creamos una lista de los valores de cada jornada
+    for jornada in jornadas_seleccionadas:
+        id_jornada = jornada["id"]
+        if jornada["viable"] == True:
+            viable= "Viable"
+        else: 
+            viable = "No Viable"
+        valores_lista =[ jornada["puntos"],
+                        jornada["peso_total"],
+                        jornada["costo_tratamiento"],
+                        jornada["costo_transporte"],
+                        jornada["costo_total"],
+                        jornada["porcentaje_capacidad"],
+                        jornada["porcentaje_aprovechamiento"],
+                        viable]
+        #Se agrega esa lista a valores
+        valores[id_jornada] = valores_lista
+
+    #Regresa lo que se muestra en la interfaz
+    return {"indicadores" : indicadores,
+            "valores" : valores
+            }
     """
     Recibe dos o más jornadas y organiza sus indicadores para
     facilitar la comparación.
@@ -199,6 +238,6 @@ def obtener_puntos(): #NO SE CAMBIA
 
 
 
-def obtener_historial(historial):
+def obtener_historial(historial): #NO SE CAMBIA
     """Retorna la lista de jornadas registradas."""
     return historial
