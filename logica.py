@@ -106,7 +106,7 @@ def evaluar_jornada(puntos_seleccionados, PUNTOS):
     restriccion_incumplidas = {}
     #validacion restricciones
     viabilidad = True #Por defecto es viable, y luego podria cambiar
-    restriccion_incumplidas = None
+    restriccion_incumplidas = {}
     if peso_total > 160:
         viabilidad = False
         restriccion_incumplidas["peso_total"] = peso_total

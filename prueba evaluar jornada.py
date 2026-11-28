@@ -18,6 +18,9 @@ PUNTOS = {
         "organicos": 12, "no_aprovechables": 7
     } }
 
-print(evaluar_jornada(PUNTOS, PUNTOS))
+x =evaluar_jornada(PUNTOS, PUNTOS)
+
+for i in x:
+    print(x[i])
 
 
